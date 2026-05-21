@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Первый шаг в преподавании | База знаний для практиков</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #0a1c2f;
+      line-height: 1.5;
+    }
+
+    /* Хедер */
+    .header {
+      background: #ffffff;
+      border-bottom: 1px solid #eef2f6;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      background-color: rgba(255,255,255,0.96);
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .logo-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #0a1c2f 0%, #1e4a76 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .logo p {
+      font-size: 0.8rem;
+      color: #4a6a8a;
+    }
+    .badge-header {
+      background: #eef4fc;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #1e4a76;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2rem 0 1.5rem;
+    }
+    .hero h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #2c4e6e;
+      max-width: 700px;
+    }
+    .highlight {
+      background: #f0f7ff;
+      padding: 1rem 1.5rem;
+      border-radius: 2rem;
+      margin: 1.5rem 0;
+      border-left: 5px solid #1e4a76;
+    }
+
+    /* навигация по модулям (Марцано — уровни освоения, но для пользователя) */
+    .module-nav {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+    .module-btn {
+      background: none;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border-radius: 40px;
+      transition: 0.2s;
+      color: #3a5a7a;
+    }
+    .module-btn.active {
+      background: #1e4a76;
+      color: white;
+    }
+    .module-btn:hover:not(.active) {
+      background: #eef2f8;
+    }
+
+    /* карточки контента */
+    .module-content {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+    .module-content.active {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e9edf2;
+      border-radius: 28px;
+      padding: 1.5rem;
+      transition: 0.2s;
+    }
+    .card:hover {
+      border-color: #cbdde9;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      color: #0f2e48;
+    }
+    .card .tag {
+      display: inline-block;
+      background: #eef4fc;
+      color: #1e4a76;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .list {
+      padding-left: 1.2rem;
+      margin: 1rem 0;
+    }
+    .list li {
+      margin: 0.5rem 0;
+    }
+    .btn-download {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid #1e4a76;
+      color: #1e4a76;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.2s;
+      margin-top: 1rem;
+    }
+    .btn-download:hover {
+      background: #1e4a76;
+      color: white;
+    }
+    .quote {
+      background: #fafcfd;
+      padding: 1rem 1.2rem;
+      border-left: 4px solid #1e4a76;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    .footer {
+      margin-top: 3rem;
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid #eef2f6;
+      color: #6c86a0;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 1rem;
+      }
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      .module-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="container">
+    <div class="logo-area">
+      <div class="logo">
+        <h1>Первый шаг в преподавании</h1>
+        <p>База знаний для преподавателей‑практиков ВШЭ</p>
+      </div>
+      <div class="badge-header">Спасательный круг для совместителей</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h2>Вы эксперт в своей области.<br>Мы поможем быстро войти в роль преподавателя.</h2>
+    <p>Коротко, без бюрократии и без доступа к LMS. Микроуроки, шаблоны, чек-листы — всё в одной базе знаний.</p>
+    <div class="highlight">
+      ⚡ <strong>Главное преимущество:</strong> курс не требует SmartLMS. Всё работает через Telegram‑бота и эту страницу. Идеально, если у вас мало часов (до 40) и нет доступа к системе.
+    </div>
+  </div>
+
+  <!-- Навигация по модулям (уровни таксономии Марцано для пользователя) -->
+  <div class="module-nav">
+    <button class="module-btn active" data-module="module0">🧭 0. Зачем мне это? <span style="font-size:0.7rem;">Само-система</span></button>
+    <button class="module-btn" data-module="module1">📘 1. Нормативы (ПУД/СОП)</button>
+    <button class="module-btn" data-module="module2">🎯 2. Как провести занятие?</button>
+    <button class="module-btn" data-module="module3">🛠️ 3. Инструменты (без LMS)</button>
+    <button class="module-btn" data-module="module4">💬 4. Обратная связь</button>
+    <button class="module-btn" data-module="final">⭐ Итоговое задание</button>
+  </div>
+
+  <!-- МОДУЛЬ 0 – само-система (мотивация, JTBD) -->
+  <div id="module0" class="module-content active">
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">⚡ Зачем вам этот курс?</div>
+        <h3>Ваши личные выгоды</h3>
+        <ul class="list">
+          <li>✅ Статус преподавателя Вышки</li>
+          <li>✅ Нетворкинг с экспертами из индустрии</li>
+          <li>✅ Систематизация вашего опыта</li>
+          <li>✅ Быстрое погружение без стресса</li>
+        </ul>
+        <div class="quote">
+          «Когда я прихожу в Вышку с глубокой экспертизой, но без педагогического опыта, мне нужен спасательный круг — быстрые алгоритмы, чтобы провести первую лекцию без страха».
+        </div>
+        <a href="#" class="btn-download" id="downloadJournalBtn">📝 Скачать рефлексивный дневник (DOCX)</a>
+      </div>
+      <div class="card">
+        <div class="tag">🎯 Персональная цель</div>
+        <h3>Что для вас успех?</h3>
+        <p>Ответьте на три вопроса и сохраните ответы — это ваш личный план.</p>
+        <ul class="list">
+          <li>1. Какие выгоды я получу от преподавания?</li>
+          <li>2. Сколько времени я реально могу выделять на подготовку?</li>
+          <li>3. Как я пойму, что курс прошёл не зря?</li>
+        </ul>
+        <div class="quote" style="margin-top: 0.5rem;">
+          📌 <strong>Совет:</strong> запишите ответы в заметки или в бот — вернётесь к ним через месяц.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДУЛЬ 1 – нормативы (ПУД/СОП) -->
+  <div id="module1" class="module-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">📄 ПУД – программа учебной дисциплины</div>
+        <h3>5 ключевых принципов</h3>
+        <ul class="list">
+          <li>1. Ориентация на результат (глаголы действия)</li>
+          <li>2. Компетентностный подход (умею, а не знаю)</li>
+          <li>3. Модульность (логические блоки)</li>
+          <li>4. Самостоятельная работа (50% времени студента)</li>
+          <li>5. Прозрачное оценивание (рубрики, критерии)</li>
+        </ul>
+        <a href="#" class="btn-download" id="downloadPudChecklist">📋 Чек-лист «Первые 14 дней» (PDF)</a>
+      </div>
+      <div class="card">
+        <div class="tag">📊 СОП – студенческая оценка преподавания</div>
+        <h3>Не бойтесь, это компас</h3>
+        <p>СОП помогает увидеть слабые места. В конце модуля вы получите краткий гайд: как анализировать свои оценки и что улучшить.</p>
+        <div class="quote">
+          🔍 <strong>Микротест (для самопроверки):</strong> «Какая из целей сформулирована по ПУД?»<br>
+          А) Студент поймёт принципы оптимизации кода.<br>
+          Б) Студент оптимизирует фрагмент кода, сократив время на 30%.<br>
+          <span style="color:#1e4a76;">Правильный ответ: Б (действие + измеримый результат).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДУЛЬ 2 – структура занятия (цикл Колба + шаблон) -->
+  <div id="module2" class="module-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">🎓 Как удержать внимание?</div>
+        <h3>Цикл Колба: от опыта к занятию</h3>
+        <ul class="list">
+          <li><strong>1. Конкретный опыт</strong> — дайте задачу/кейс из практики</li>
+          <li><strong>2. Рефлексия</strong> — «Что произошло? Почему?»</li>
+          <li><strong>3. Теория</strong> — объясните правило/принцип</li>
+          <li><strong>4. Активное экспериментирование</strong> — примените в новом контексте</li>
+        </ul>
+        <a href="#" class="btn-download" id="downloadTemplate">📎 Шаблон «10-минутный интерактив» (DOCX)</a>
+      </div>
+      <div class="card">
+        <div class="tag">🧩 Пример для IT</div>
+        <h3>Оптимизация кода за 10 минут</h3>
+        <ul class="list">
+          <li>1. Дать «грязный» код (медленный).</li>
+          <li>2. «Где узкое место?» (обсуждение).</li>
+          <li>3. Объяснить сложность алгоритмов.</li>
+          <li>4. Задание: оптимизировать фрагмент.</li>
+        </ul>
+        <div class="quote">✨ <strong>Бонус:</strong> Telegram-бот пришлёт микро-примеры для бизнеса и науки по запросу.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДУЛЬ 3 – инструменты без LMS (почта, чат, опросы) -->
+  <div id="module3" class="module-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">📧 Корпоративная почта</div>
+        <h3>Как собирать задания и давать фидбек</h3>
+        <ul class="list">
+          <li>✔ Создайте папку «Студенты. Курс X».</li>
+          <li>✔ Шаблон письма с заданием и дедлайном.</li>
+          <li>✔ Используйте подпись с критериями оценки.</li>
+        </ul>
+        <a href="#" class="btn-download" id="downloadEmailTemplate">📩 Шаблон письма для студентов</a>
+      </div>
+      <div class="card">
+        <div class="tag">📱 Telegram / Zoom</div>
+        <h3>Быстрые опросы и чат</h3>
+        <ul class="list">
+          <li>• Создайте группу в Telegram (или канал).</li>
+          <li>• Проведите голосование «Что было сложным?».</li>
+          <li>• В Zoom используйте встроенные опросы для вовлечения.</li>
+        </ul>
+        <div class="quote">
+          🎥 <strong>Демо-ролик:</strong> «Как создать опрос в Zoom за 1 минуту» — ссылка появится здесь в ближайшие дни (видео в разработке).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДУЛЬ 4 – обратная связь (формирующее оценивание) -->
+  <div id="module4" class="module-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">💬 Трёхчастный шаблон фидбека</div>
+        <h3>Конструктивно, уважительно, быстро</h3>
+        <ul class="list">
+          <li><strong>1. Что получилось?</strong> (конкретная похвала)</li>
+          <li><strong>2. Что можно улучшить?</strong> (зона роста)</li>
+          <li><strong>3. Как именно улучшить?</strong> (конкретный шаг + пример)</li>
+        </ul>
+        <a href="#" class="btn-download" id="downloadFeedbackExample">📄 Пример фидбека на кейс (цифровая трансформация)</a>
+      </div>
+      <div class="card">
+        <div class="tag">📌 Рубрика самооценки</div>
+        <h3>Проверьте свой фидбек</h3>
+        <ul class="list">
+          <li>🔹 Есть ли конкретные примеры?</li>
+          <li>🔹 Доброжелательный тон?</li>
+          <li>🔹 Студент понимает, что делать дальше?</li>
+        </ul>
+        <div class="quote">
+          ✏️ <strong>Упражнение:</strong> напишите фидбек на короткую студенческую работу и сравните с шаблоном. Пришлите боту — получите автофидбек.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ИТОГОВОЕ ЗАДАНИЕ (синтез) -->
+  <div id="final" class="module-content">
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">⭐ Пробное занятие + рефлексия</div>
+        <h3>Запишите 10-15 минут своего занятия</h3>
+        <p>Примените всё, что узнали: структуру по Колбу, шаблон интерактива, обратную связь. Затем заполните чек-лист самоанализа.</p>
+        <ul class="list">
+          <li>1. Видеозапись фрагмента (можно аудио + слайды).</li>
+          <li>2. Рефлексия: что сработало, что улучшить, следующий шаг.</li>
+          <li>3. Отправьте ссылку на запись и рефлексию в Telegram-бот.</li>
+        </ul>
+        <a href="#" class="btn-download" id="downloadRubric">📊 Рубрика оценки пробного занятия (5 критериев)</a>
+      </div>
+      <div class="card">
+        <div class="tag">🏅 Сертификат</div>
+        <h3>Гибкое завершение</h3>
+        <p>Вы получите сертификат об успешном прохождении курса после выполнения 50% модулей (любых) или полностью — по вашему выбору. Подходит для плотного графика.</p>
+        <div class="quote">
+          🤖 <strong>Telegram-бот «Педсоветчик»</strong> уже работает: присылает микроуроки, напоминания, шаблоны и автофидбек. Добавиться можно по ссылке: @PerviyShagBot (демо-ссылка).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>📚 База знаний постоянно пополняется. Новые шаблоны, чек-листы и примеры добавляются раз в две недели.<br>
+    ✉️ Если у вас нет доступа к LMS — не беда. Вся теория и задания дублируются здесь и в Telegram-боте.<br>
+    © Первый шаг в преподавании — спасательный круг для преподавателей-совместителей.</p>
+  </div>
+</div>
+
+<script>
+  // Переключение модулей
+  const btns = document.querySelectorAll('.module-btn');
+  const contents = document.querySelectorAll('.module-content');
+  function showModule(moduleId) {
+    contents.forEach(c => c.classList.remove('active'));
+    const activeModule = document.getElementById(moduleId);
+    if (activeModule) activeModule.classList.add('active');
+    btns.forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.getAttribute('data-module') === moduleId) {
+        btn.classList.add('active');
+      }
+    });
+  }
+  btns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const moduleId = btn.getAttribute('data-module');
+      if (moduleId) showModule(moduleId);
+    });
+  });
+  // Эмуляция скачивания файлов (демо-заглушки, в реальном проекте подставить реальные ссылки)
+  const files = {
+    downloadJournalBtn: 'Рефлексивный_дневник_Марцано.docx',
+    downloadPudChecklist: 'Checklist_First_14_days.pdf',
+    downloadTemplate: 'Template_10min_interactive.docx',
+    downloadEmailTemplate: 'Email_template_students.docx',
+    downloadFeedbackExample: 'Feedback_example_digital_transformation.pdf',
+    downloadRubric: 'Rubric_trial_lesson.pdf'
+  };
+  for (const [id, filename] of Object.entries(files)) {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert(`В рабочей версии здесь будет скачивание файла «${filename}». Сейчас это демо-режим.`);
+        // в реальном продукте можно реализовать ссылку на реальный файл
+      });
+    }
+  }
+  // Показ стартового модуля при наличии якоря
+  const hash = window.location.hash.slice(1);
+  if (hash && ['module0','module1','module2','module3','module4','final'].includes(hash)) {
+    showModule(hash);
+  }
+</script>
+</body>
+</html>
